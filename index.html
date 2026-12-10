@@ -71,6 +71,14 @@ details p{margin:8px 0 0;color:var(--muted)}
 .fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;z-index:20;display:flex;align-items:center;gap:8px;background:#25d366;color:#0a2f1c;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 footer{padding-bottom:84px}
 @media(min-width:720px){.info{grid-template-columns:repeat(3,1fr)}}
+.sub{font-family:'El Messiri',serif;font-size:21px;margin:26px 0 10px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:16px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
+.why b{display:block;font-family:'El Messiri',serif;color:var(--gold);font-size:16px;line-height:1.3}
+.why span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+@media(min-width:720px){.gal{grid-template-columns:repeat(3,1fr)}}
 .swap{position:relative;aspect-ratio:4/3;background:var(--bg)}
 .card .swap img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .swap img:last-child{animation:lift 6s ease-in-out infinite}
@@ -88,6 +96,7 @@ footer{padding-bottom:84px}
 <div class="acts"><a class="wa msg" target="_blank" rel="noopener" data-msg="مرحباً، بدي أطلب: أريكة متعددة الاستخدامات – السعر 150$" href="#">اطلب عبر واتساب</a><a class="wa ghost" href="#mattresses">تصفح الأقسام</a></div></div>
 </div></div>
 <div class="bar">توصيل مجاني للمراتب داخل حلب</div>
+<div class="why wrap"><div><b>تصنيع محلي</b><span>منتجاتنا من تصنيعنا المحلي</span></div><div><b>ضمان حتى 15 سنة</b><span>على مرتبة سيداوي VIP</span></div><div><b>توصيل مجاني</b><span>للمراتب داخل حلب</span></div></div>
 <main class="wrap">
 <nav aria-label="الأقسام"><a href="#sofas">كنب</a><a href="#mattresses">مراتب</a><a href="#bedrooms">غرف نوم</a><a href="#kids">غرف أطفال</a><a href="#beds">تخوت</a><a href="#delivery">التوصيل والضمان</a><a href="#location">الموقع</a></nav>
 
@@ -164,10 +173,12 @@ footer{padding-bottom:84px}
 <ul class="spec"><li>صندوق تخزين برفع هيدروليكي</li><li>هيكل حديدي مع عوارض معدنية</li><li>أرضية MDF سماكة 5 مم</li><li>رأسية MDF مبطنة</li><li>المفرد: طول 190 × عرض 90 سم، وعمق الصندوق 25 سم</li></ul>
 <img class="diag" src="bed-diagram.jpg" alt="مخطط هيكل التخت وقياساته">
 <label for="sz5">اختر النوع</label>
-<select id="sz5"><option value="مفرد 90x190" data-price="100" data-old="150">مفرد 90x190</option><option value="مجوز" data-price="150" data-old="275">مجوز</option></select>
+<select id="sz5"><option value="مفرد 90x190" data-price="100" data-old="150">مفرد 90x190</option><option value="مجوز 150x190" data-price="150" data-old="275">مجوز 150x190</option><option value="مجوز 150x200" data-price="150" data-old="275">مجوز 150x200</option><option value="مجوز 160x190" data-price="150" data-old="275">مجوز 160x190</option><option value="مجوز 160x200" data-price="150" data-old="275">مجوز 160x200</option></select>
 <div class="price"><span id="pr5">100</span> <small>$</small> <s id="old5">150 $</s></div>
 <a class="wa order5" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
-</div></article></div></section>
+</div></article></div><h3 class="sub">صور من زبائننا</h3>
+<div class="gal"><img src="customer-1.jpg" alt="تخت مزدوج عند أحد زبائننا" loading="lazy"><img src="customer-2.jpg" alt="تخت مفرد عند أحد زبائننا" loading="lazy"><img src="customer-3.jpg" alt="تخت مفرد عند أحد زبائننا" loading="lazy"><img src="customer-4.jpg" alt="التخت مفتوح وصندوق التخزين ظاهر عند أحد زبائننا" loading="lazy"><img src="customer-5.jpg" alt="التخت مفتوح عند أحد زبائننا مع الصندوق" loading="lazy"><img src="customer-6.jpg" alt="تختان مفردان عند أحد زبائننا" loading="lazy"></div>
+</section>
 <section id="delivery"><h2>التوصيل والضمان</h2>
 <div class="info">
 <div><b>التوصيل</b><p>المراتب: توصيل مجاني داخل حلب، وخارج حلب 5$ لباب البيت. الكنب وغرف النوم: التوصيل بأجرة، اسأل عن التكلفة على واتساب.</p></div>
@@ -183,7 +194,7 @@ footer{padding-bottom:84px}
 </section>
 <section id="location"><h2>موقع المحل</h2>
 <p>حلب – طريق الصناعة – بابنس</p>
-<div class="links"><a class="wa" href="https://maps.app.goo.gl/hm2JJTtxrtB6p7ju5" target="_blank" rel="noopener">افتح على خريطة جوجل</a><a class="wa ghost" href="https://www.instagram.com/sedavi.furniture" target="_blank" rel="noopener">انستغرام</a><a class="wa ghost" href="https://www.facebook.com/share/1ErNAHvD21/" target="_blank" rel="noopener">فيسبوك</a></div>
+<div class="links"><a class="wa" href="https://maps.app.goo.gl/hm2JJTtxrtB6p7ju5" target="_blank" rel="noopener">افتح على خريطة جوجل</a><a class="wa ghost" href="https://maps.app.goo.gl/hm2JJTtxrtB6p7ju5" target="_blank" rel="noopener">شاركنا رأيك على خرائط جوجل</a><a class="wa ghost" href="https://www.instagram.com/sedavi.furniture" target="_blank" rel="noopener">انستغرام</a><a class="wa ghost" href="https://www.facebook.com/share/1ErNAHvD21/" target="_blank" rel="noopener">فيسبوك</a></div>
 </section>
 </main>
 <footer>للطلب والاستفسار: <a href="https://wa.me/963953847496" target="_blank" rel="noopener">0953847496</a><br><a href="https://www.instagram.com/sedavi.furniture" target="_blank" rel="noopener">انستغرام</a> · <a href="https://www.facebook.com/share/1ErNAHvD21/" target="_blank" rel="noopener">فيسبوك</a><br>لأن راحتك تهمنا</footer>
