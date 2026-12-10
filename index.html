@@ -48,6 +48,7 @@ select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);ba
 .soon .wa{margin-top:10px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .land{aspect-ratio:3/2!important}
+.card img.portrait{aspect-ratio:3/4}
 .diag{width:70%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;margin:0 auto;border:1px solid var(--line)}
 .badge{display:inline-block;background:var(--gold);color:#16213d;font-family:Tajawal,sans-serif;font-size:14px;font-weight:700;padding:1px 10px;border-radius:999px;vertical-align:middle}
 s{color:var(--muted);font-size:16px;font-weight:400}
@@ -81,13 +82,21 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none;direction:ltr;un
 
 <section id="mattresses"><h2>مراتب</h2>
 <div class="grid two">
-<article class="card"><img src="mattress-vip.jpg" alt="مرتبة سيداوي VIP"><div class="body">
+<article class="card"><img class="portrait" src="mattress-layers.jpg" alt="مكونات وطبقات مرتبة سيداوي VIP"><div class="body">
 <h3>مرتبة سيداوي VIP</h3>
-<ul class="spec"><li>السماكة: 26 سم</li><li>قماش رائع مع دكرون وفازلين</li><li>ضمان سنتين</li></ul>
-<img class="diag" src="mattress-layers.jpg" alt="مكونات وطبقات المرتبة"><label for="sz">اختر القياس</label>
+<ul class="spec"><li>قماش ريش الأرنب الفاخر (مع دكرون وسفنج)</li><li>سفنج سوفت وسفنج معالج وسفنج سوبر أول</li></ul>
+<label for="sz">اختر القياس</label>
 <select id="sz"><option value="90x190" data-price="80" data-old="133">90x190 (مفرد)</option><option value="150x190" data-price="150" data-old="250">150x190 (مجوز)</option><option value="150x200" data-price="150" data-old="250">150x200 (مجوز)</option><option value="160x190" data-price="150" data-old="250">160x190 (مجوز)</option><option value="160x200" data-price="150" data-old="250">160x200 (مجوز)</option></select>
 <div class="price"><span id="pr">80</span> <small>$</small> <s id="old">133 $</s> <span class="badge">خصم 40%</span></div>
 <a class="wa order" target="_blank" rel="noopener" data-name="مرتبة سيداوي VIP" href="#">اطلب عبر واتساب</a>
+</div></article>
+<article class="card"><img src="mattress-vip.jpg" alt="مرتبة سوبر راصور"><div class="body">
+<h3>مرتبة سوبر راصور</h3>
+<ul class="spec"><li>السماكة: 26 سم</li><li>قماش رائع مع دكرون وفازلين</li><li>ضمان سنتين</li></ul>
+<label for="sz4">اختر القياس</label>
+<select id="sz4"><option value="90x190" data-price="60" data-old="75">90x190 (مفرد)</option><option value="150x190" data-price="100" data-old="125">150x190 (مجوز)</option><option value="150x200" data-price="100" data-old="125">150x200 (مجوز)</option><option value="160x190" data-price="100" data-old="125">160x190 (مجوز)</option><option value="160x200" data-price="100" data-old="125">160x200 (مجوز)</option></select>
+<div class="price"><span id="pr4">60</span> <small>$</small> <s id="old4">75 $</s> <span class="badge">خصم 20%</span></div>
+<a class="wa order4" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
 </div></article>
 <article class="card"><img src="mattress-regular.jpg" alt="مرتبة عادية بثلاثة ألوان للأطراف"><div class="body">
 <h3>مرتبة عادية</h3>
@@ -142,6 +151,8 @@ a.href=link("مرحباً، بدي أطلب: "+a.dataset.name+" – القياس
 document.querySelectorAll(".ask").forEach(function(a){a.href=link("مرحباً، بدي أسأل عن "+a.dataset.q)})}
 document.querySelectorAll(".msg").forEach(function(a){a.href=link(a.dataset.msg)});
 (function(){var v=document.getElementById("hv");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true}else{var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}})();
+function upd4(){var s=document.getElementById("sz4"),o=s.options[s.selectedIndex];document.getElementById("pr4").textContent=o.dataset.price;document.getElementById("old4").textContent=o.dataset.old+" $";document.querySelector(".order4").href=link("مرحباً، بدي أطلب: مرتبة سوبر راصور – القياس "+o.value+" – السعر "+o.dataset.price+"$")}
+document.getElementById("sz4").addEventListener("change",upd4);upd4();
 function upd3(){var s=document.getElementById("sz2"),o=s.options[s.selectedIndex];document.getElementById("pr2").textContent=o.dataset.price;document.querySelector(".order3").href=link("مرحباً، بدي أطلب: مرتبة عادية – القياس "+o.value+" – السعر "+o.dataset.price+"$")}
 document.getElementById("sz2").addEventListener("change",upd3);upd3();
 function upd2(){var c=document.getElementById("col").value;document.querySelector(".order2").href=link("مرحباً، بدي أطلب: غرفة أطفال كاملة – اللون "+c+" – السعر 269$")}
