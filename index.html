@@ -71,6 +71,11 @@ details p{margin:8px 0 0;color:var(--muted)}
 .fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;z-index:20;display:flex;align-items:center;gap:8px;background:#25d366;color:#0a2f1c;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 footer{padding-bottom:84px}
 @media(min-width:720px){.info{grid-template-columns:repeat(3,1fr)}}
+.swap{position:relative;aspect-ratio:4/3;background:var(--bg)}
+.card .swap img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.swap img:last-child{animation:lift 6s ease-in-out infinite}
+@keyframes lift{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.swap img:last-child{animation:none;opacity:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -153,7 +158,16 @@ footer{padding-bottom:84px}
 <div class="price">269 <small>$</small> <s>330 $</s></div>
 <a class="wa order2" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
 </div></article></div></section>
-<section id="beds"><h2>تخوت</h2><div class="soon">المنتجات قيد الإضافة. اسأل عن المتوفر الآن.<br><a class="wa ask" target="_blank" rel="noopener" data-q="التخوت" href="#">اسأل عبر واتساب</a></div></section>
+<section id="beds"><h2>تخوت</h2>
+<div class="grid one"><article class="card"><div class="swap"><img src="bed-closed.jpg" alt="تخت مفرد مع صندوق تخزين مغلق"><img src="bed-open.jpg" alt="التخت مفتوح ويظهر صندوق التخزين"></div><div class="body">
+<h3>تخت مع صندوق تخزين</h3>
+<ul class="spec"><li>صندوق تخزين برفع هيدروليكي</li><li>هيكل حديدي مع عوارض معدنية</li><li>أرضية MDF سماكة 5 مم</li><li>رأسية MDF مبطنة</li><li>المفرد: طول 190 × عرض 90 سم، وعمق الصندوق 25 سم</li></ul>
+<img class="diag" src="bed-diagram.jpg" alt="مخطط هيكل التخت وقياساته">
+<label for="sz5">اختر النوع</label>
+<select id="sz5"><option value="مفرد 90x190" data-price="100" data-old="150">مفرد 90x190</option><option value="مجوز" data-price="150" data-old="275">مجوز</option></select>
+<div class="price"><span id="pr5">100</span> <small>$</small> <s id="old5">150 $</s></div>
+<a class="wa order5" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
+</div></article></div></section>
 <section id="delivery"><h2>التوصيل والضمان</h2>
 <div class="info">
 <div><b>التوصيل</b><p>المراتب: توصيل مجاني داخل حلب، وخارج حلب 5$ لباب البيت. الكنب وغرف النوم: التوصيل بأجرة، اسأل عن التكلفة على واتساب.</p></div>
@@ -187,6 +201,8 @@ document.querySelectorAll(".msg").forEach(function(a){a.href=link(a.dataset.msg)
 (function(){var v=document.getElementById("hv");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true}else{var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}})();
 function upd4(){var s=document.getElementById("sz4"),o=s.options[s.selectedIndex];document.getElementById("pr4").textContent=o.dataset.price;document.getElementById("old4").textContent=o.dataset.old+" $";document.querySelector(".order4").href=link("مرحباً، بدي أطلب: مرتبة سوبر راصور – القياس "+o.value+" – السعر "+o.dataset.price+"$")}
 document.getElementById("sz4").addEventListener("change",upd4);upd4();
+function upd5(){var s=document.getElementById("sz5"),o=s.options[s.selectedIndex];document.getElementById("pr5").textContent=o.dataset.price;document.getElementById("old5").textContent=o.dataset.old+" $";document.querySelector(".order5").href=link("مرحباً، بدي أطلب: تخت مع صندوق تخزين – "+o.value+" – السعر "+o.dataset.price+"$")}
+document.getElementById("sz5").addEventListener("change",upd5);upd5();
 function upd3(){var s=document.getElementById("sz2"),o=s.options[s.selectedIndex];document.getElementById("pr2").textContent=o.dataset.price;document.querySelector(".order3").href=link("مرحباً، بدي أطلب: مرتبة عادية – القياس "+o.value+" – السعر "+o.dataset.price+"$")}
 document.getElementById("sz2").addEventListener("change",upd3);upd3();
 function upd2(){var c=document.getElementById("col").value;document.querySelector(".order2").href=link("مرحباً، بدي أطلب: غرفة أطفال كاملة – اللون "+c+" – السعر 269$")}
