@@ -58,6 +58,19 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none;direction:ltr;un
 .grid.one{max-width:460px}
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 @media(min-width:720px){.hero .wrap{grid-template-columns:1.1fr 1fr}.hero h1{font-size:44px}}
+.note{background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-weight:500}
+.info{display:grid;gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.info b{font-family:'El Messiri',serif;font-size:19px;color:var(--gold)}
+.info p{margin:4px 0 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--muted)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.links .ghost{color:var(--ink);border:1px solid var(--gold);background:transparent}
+.fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;z-index:20;display:flex;align-items:center;gap:8px;background:#25d366;color:#0a2f1c;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+footer{padding-bottom:84px}
+@media(min-width:720px){.info{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -69,9 +82,9 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none;direction:ltr;un
 <div class="price">150 <small>$ للكنبة الواحدة</small></div>
 <div class="acts"><a class="wa msg" target="_blank" rel="noopener" data-msg="مرحباً، بدي أطلب: أريكة متعددة الاستخدامات – السعر 150$" href="#">اطلب عبر واتساب</a><a class="wa ghost" href="#mattresses">تصفح الأقسام</a></div></div>
 </div></div>
-<div class="bar">توصيل مجاني لكل سوريا</div>
+<div class="bar">توصيل مجاني للمراتب داخل حلب</div>
 <main class="wrap">
-<nav aria-label="الأقسام"><a href="#sofas">كنب</a><a href="#mattresses">مراتب</a><a href="#bedrooms">غرف نوم</a><a href="#kids">غرف أطفال</a><a href="#beds">تخوت</a></nav>
+<nav aria-label="الأقسام"><a href="#sofas">كنب</a><a href="#mattresses">مراتب</a><a href="#bedrooms">غرف نوم</a><a href="#kids">غرف أطفال</a><a href="#beds">تخوت</a><a href="#delivery">التوصيل والضمان</a><a href="#location">الموقع</a></nav>
 
 <section id="sofas"><h2>كنب</h2>
 <div class="grid one"><article class="card"><img class="land" src="sofa.jpg" alt="أريكة سيداوي أوغلو متعددة الاستخدامات: كنبة وتخت وصندوق تخزين"><div class="body">
@@ -82,10 +95,11 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none;direction:ltr;un
 </div></article></div></section>
 
 <section id="mattresses"><h2>مراتب</h2>
+<p class="note">استلام المرتبة من المحل: خصم 5$ للمفرد و10$ للمجوز. التوصيل مجاني داخل حلب، وخارج حلب 5$ لباب البيت.</p>
 <div class="grid two">
 <article class="card"><img class="portrait" src="mattress-layers.jpg" alt="مكونات وطبقات مرتبة سيداوي VIP"><div class="body">
 <h3>مرتبة سيداوي VIP</h3>
-<ul class="spec"><li>قماش ريش الأرنب الفاخر (مع دكرون وسفنج)</li><li>سفنج سوفت وسفنج معالج وسفنج سوبر أول</li></ul>
+<ul class="spec"><li>قماش ريش الأرنب الفاخر (مع دكرون وسفنج)</li><li>سفنج سوفت وسفنج معالج وسفنج سوبر أول</li><li>ضمان 15 سنة</li></ul>
 <video class="pv" controls playsinline preload="metadata" poster="vip-video-poster.jpg" src="vip-video.mp4" aria-label="فيديو مرتبة سيداوي VIP"></video>
 <label for="sz">اختر القياس</label>
 <select id="sz"><option value="90x190" data-price="80" data-old="133">90x190 (مفرد)</option><option value="150x190" data-price="150" data-old="250">150x190 (مجوز)</option><option value="150x200" data-price="150" data-old="250">150x200 (مجوز)</option><option value="160x190" data-price="150" data-old="250">160x190 (مجوز)</option><option value="160x200" data-price="150" data-old="250">160x200 (مجوز)</option></select>
@@ -140,8 +154,26 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none;direction:ltr;un
 <a class="wa order2" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
 </div></article></div></section>
 <section id="beds"><h2>تخوت</h2><div class="soon">المنتجات قيد الإضافة. اسأل عن المتوفر الآن.<br><a class="wa ask" target="_blank" rel="noopener" data-q="التخوت" href="#">اسأل عبر واتساب</a></div></section>
+<section id="delivery"><h2>التوصيل والضمان</h2>
+<div class="info">
+<div><b>التوصيل</b><p>المراتب: توصيل مجاني داخل حلب، وخارج حلب 5$ لباب البيت. الكنب وغرف النوم: التوصيل بأجرة، اسأل عن التكلفة على واتساب.</p></div>
+<div><b>الاستلام من المحل</b><p>خصم 5$ على المرتبة المفرد وخصم 10$ على المجوز.</p></div>
+<div><b>الضمان</b><p>سيداوي VIP: 15 سنة. سوبر راصور: سنتين. المرتبة العادية: بدون ضمان.</p></div>
+</div></section>
+<section id="faq"><h2>أسئلة شائعة</h2>
+<details><summary>هل التوصيل مجاني؟</summary><p>المراتب توصيلها مجاني داخل حلب، وخارج حلب 5$ لباب البيت. الكنب وغرف النوم عليها أجرة توصيل، راسلنا على واتساب لنخبرك بالتكلفة.</p></details>
+<details><summary>كم مدة الضمان؟</summary><p>مرتبة سيداوي VIP عليها ضمان 15 سنة، وسوبر راصور ضمان سنتين، والمرتبة العادية بدون ضمان.</p></details>
+<details><summary>إذا استلمت المرتبة من المحل، هل في خصم؟</summary><p>نعم، خصم 5$ على المرتبة المفرد و10$ على المجوز.</p></details>
+<details><summary>كيف أطلب؟</summary><p>اضغط زر "اطلب عبر واتساب" تحت المنتج، بتفتح محادثة فيها اسم المنتج والقياس والسعر، وبعدها نكمل معك.</p></details>
+<details><summary>وين المحل؟</summary><p>في حلب، طريق الصناعة، بابنس. تلاقي رابط الخريطة بقسم موقع المحل.</p></details>
+</section>
+<section id="location"><h2>موقع المحل</h2>
+<p>حلب – طريق الصناعة – بابنس</p>
+<div class="links"><a class="wa" href="https://maps.app.goo.gl/hm2JJTtxrtB6p7ju5" target="_blank" rel="noopener">افتح على خريطة جوجل</a><a class="wa ghost" href="https://www.instagram.com/sedavi.furniture" target="_blank" rel="noopener">انستغرام</a><a class="wa ghost" href="https://www.facebook.com/share/1ErNAHvD21/" target="_blank" rel="noopener">فيسبوك</a></div>
+</section>
 </main>
-<footer>للطلب والاستفسار: <a href="https://wa.me/963953847496" target="_blank" rel="noopener">0953847496</a><br>لأن راحتك تهمنا</footer>
+<footer>للطلب والاستفسار: <a href="https://wa.me/963953847496" target="_blank" rel="noopener">0953847496</a><br><a href="https://www.instagram.com/sedavi.furniture" target="_blank" rel="noopener">انستغرام</a> · <a href="https://www.facebook.com/share/1ErNAHvD21/" target="_blank" rel="noopener">فيسبوك</a><br>لأن راحتك تهمنا</footer>
+<a class="fab" href="https://wa.me/963953847496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>واتساب</a>
 <script>
 var N="963953847496";
 function link(t){return "https://wa.me/"+N+"?text="+encodeURIComponent(t)}
