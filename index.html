@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,6 @@
 <style>
 :root{--bg:#f6f0e4;--card:#fffdf8;--ink:#1b2236;--muted:#5d6475;--navy:#16213d;--gold:#b8924d;--line:#e2d6bd;--on-navy:#f6f0e4;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10162a;--card:#19213a;--ink:#f1ead9;--muted:#aab0c0;--navy:#0b1020;--gold:#d0a964;--line:#2c3556;--on-navy:#f1ead9}}
 :root[data-theme="dark"]{--bg:#10162a;--card:#19213a;--ink:#f1ead9;--muted:#aab0c0;--navy:#0b1020;--gold:#d0a964;--line:#2c3556;--on-navy:#f1ead9}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
 *{box-sizing:border-box}
@@ -85,10 +84,13 @@ footer{padding-bottom:84px}
 @keyframes lift{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.swap img:last-child{animation:none;opacity:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root[data-theme="white"]{--bg:#ffffff;--card:#ffffff;--ink:#1b2236;--muted:#5d6475;--line:#e6e8ef}
+.themesel{background:transparent;color:var(--on-navy);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 10px;font:inherit;font-size:14px;margin-inline-start:auto;margin-inline-end:8px}
+.themesel option{color:#111;background:#fff}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="brand">سيداوي أوغلو</span><a class="wa" href="https://wa.me/963953847496" target="_blank" rel="noopener">راسلنا على واتساب</a></div></header>
+<header><div class="wrap"><span class="brand">سيداوي أوغلو</span><select id="themeSel" class="themesel" aria-label="المظهر"><option value="light">الحالي</option><option value="dark">داكن</option><option value="white">أبيض</option></select><a class="wa" href="https://wa.me/963953847496" target="_blank" rel="noopener">واتساب</a></div></header>
 <div class="hero"><div class="wrap">
 <video id="hv" class="hv" muted loop playsinline autoplay preload="auto" poster="sofa-poster.jpg" src="sofa.mp4" aria-label="الأريكة تفتح صندوق التخزين وتتحول إلى تخت"></video>
 <div><h1>أريكة تتحول لتخت، وتحتها صندوق تخزين واسع</h1><p>كنبة بالنهار وتخت مريح بالليل. قماش تركي وسفنج سوبر أول.</p>
@@ -219,6 +221,11 @@ document.getElementById("sz2").addEventListener("change",upd3);upd3();
 function upd2(){var c=document.getElementById("col").value;document.querySelector(".order2").href=link("مرحباً، بدي أطلب: غرفة أطفال كاملة – اللون "+c+" – السعر 269$")}
 document.getElementById("col").addEventListener("change",upd2);upd2();
 document.getElementById("sz").addEventListener("change",upd);upd();
+(function(){var s=document.getElementById("themeSel"),r=document.documentElement,K="sedavi-theme";
+function set(v){r.dataset.theme=v;s.value=v;try{localStorage.setItem(K,v)}catch(e){}}
+var saved=null;try{saved=localStorage.getItem(K)}catch(e){}
+set(["light","dark","white"].indexOf(saved)>-1?saved:"light");
+s.addEventListener("change",function(){set(s.value)})})();
 </script>
 </body>
 </html>
