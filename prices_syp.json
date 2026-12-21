@@ -1,0 +1,107 @@
+{
+  "currency": "SYP",
+  "exchange_rate_usd_to_syp": 16000,
+  "note": "السعر القديم محسوب على أساس أن السعر الحالي هو بعد الخصم. الأسعار القديمة مقرّبة لأقرب 10,000.",
+  "sections": [
+    {
+      "section": "مراتب",
+      "products": [
+        {
+          "name": "مرتبة سوبر راصور",
+          "size": "90x190 مفرد",
+          "price_syp": 960000,
+          "old_price_syp": 1200000,
+          "discount_percent": 20
+        },
+        {
+          "name": "مرتبة سوبر راصور",
+          "size": "150x190 / 150x200 / 160x190 / 160x200 مجوز",
+          "price_syp": 1600000,
+          "old_price_syp": 2000000,
+          "discount_percent": 20
+        },
+        {
+          "name": "مرتبة سيداوي VIP",
+          "size": "90x190 مفرد",
+          "price_syp": 1280000,
+          "old_price_syp": 2130000,
+          "discount_percent": 40
+        },
+        {
+          "name": "مرتبة سيداوي VIP",
+          "size": "150x190 / 150x200 / 160x190 / 160x200 مجوز",
+          "price_syp": 2400000,
+          "old_price_syp": 4000000,
+          "discount_percent": 40
+        },
+        {
+          "name": "مرتبة عادية (فرشات ياسين)",
+          "size": "90x190 مفرد",
+          "price_syp": 560000,
+          "old_price_syp": null,
+          "discount_percent": null
+        },
+        {
+          "name": "مرتبة عادية (فرشات ياسين)",
+          "size": "150x190 / 150x200 / 160x190 / 160x200 مجوز",
+          "price_syp": 960000,
+          "old_price_syp": null,
+          "discount_percent": null
+        }
+      ]
+    },
+    {
+      "section": "تخوت",
+      "products": [
+        {
+          "name": "تخت صندوق هيدروليك",
+          "size": "90x190 مفرد",
+          "price_syp": 1600000,
+          "old_price_syp": 2400000,
+          "discount_percent": null
+        },
+        {
+          "name": "تخت صندوق هيدروليك",
+          "size": "150x190 / 150x200 / 160x190 / 160x200 مجوز",
+          "price_syp": 2400000,
+          "old_price_syp": 4400000,
+          "discount_percent": null
+        }
+      ]
+    },
+    {
+      "section": "كنب",
+      "products": [
+        {
+          "name": "أريكة متعددة الاستخدامات (تتحول لسرير)",
+          "size": null,
+          "price_syp": 2400000,
+          "old_price_syp": null,
+          "discount_percent": null
+        }
+      ]
+    },
+    {
+      "section": "غرف أطفال",
+      "products": [
+        {
+          "name": "طقم غرفة أطفال",
+          "size": "تخت 90x190، فرشة 90x190، كومودينو، خزانة 80x185",
+          "price_syp": 4304000,
+          "old_price_syp": 5280000,
+          "discount_percent": null
+        }
+      ]
+    }
+  ],
+  "paused_sections": [
+    {
+      "section": "غرف نوم (موقوف مؤقتاً)",
+      "products": [
+        { "name": "غرفة نوم تركية هادئة", "price_syp": 12000000 },
+        { "name": "غرفة نوم الوردة", "price_syp": 24000000 },
+        { "name": "غرفة نوم Manolya", "price_syp": 24000000 }
+      ]
+    }
+  ]
+}
