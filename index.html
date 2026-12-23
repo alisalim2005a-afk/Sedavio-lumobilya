@@ -217,7 +217,7 @@ footer a{color:#fff}
 <ul class="spec"><li>قماش ريش الأرنب الفاخر (مع دكرون وسفنج)</li><li>سفنج سوفت وسفنج معالج وسفنج سوبر أول</li><li>ضمان 15 سنة</li></ul>
 <video class="pv" controls playsinline preload="metadata" poster="vip-video-poster.jpg" src="vip-video.mp4" aria-label="فيديو مرتبة سيداوي VIP"></video>
 <label for="sz">اختر القياس</label>
-<select id="sz"><option value="90x190" data-price="80" data-old="133">90x190 (مفرد)</option><option value="150x190" data-price="150" data-old="250">150x190 (مجوز)</option><option value="150x200" data-price="150" data-old="250">150x200 (مجوز)</option><option value="160x190" data-price="150" data-old="250">160x190 (مجوز)</option><option value="160x200" data-price="150" data-old="250">160x200 (مجوز)</option></select>
+<select id="sz"><option value="90x190" data-price="80" data-old="133">90x190 (مفرد)</option><option value="150x190" data-price="150" data-old="250">150x190 (مجوز)</option><option value="150x200" data-price="150" data-old="250">150x200 (مجوز)</option><option value="160x190" data-price="150" data-old="250">160x190 (مجوز)</option><option value="160x200" data-price="150" data-old="250">160x200 (مجوز)</option></select><label>اختر اللون</label><select><option>بني</option><option>أسود</option><option>كريم</option></select>
 <div class="price"><span id="pr">80</span> <small>ل.س</small> <s id="old">133 ل.س</s> <span class="badge">خصم 40%</span></div>
 <a class="wa order" target="_blank" rel="noopener" data-name="مرتبة سيداوي VIP" href="#">اطلب عبر واتساب</a>
 </div></article>
@@ -366,7 +366,7 @@ var pr=b.querySelector(".price");var p=num(pr?pr.textContent:"");
 var sel=b.querySelector("select");
 var add=el("button","add","أضف إلى السلة");add.type="button";
 add.addEventListener("click",function(){
-var opt=sel?sel.options[sel.selectedIndex].text:"";
+var opt=Array.prototype.map.call(b.querySelectorAll("select"),function(s){return s.options[s.selectedIndex].text}).join(" / ");
 var price=p;
 if(sel){var o=sel.options[sel.selectedIndex];var m=(b.querySelector(".price")||{}).textContent||"";price=num(m)}
 var key=h.textContent+"|"+opt;
