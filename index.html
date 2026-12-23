@@ -180,11 +180,19 @@ footer a{color:#fff}
 .card .body a.wa{display:none!important}
 .card .add{display:block;width:100%;margin-top:10px;padding:13px;border-radius:999px;border:0;background:#16213d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .card .share{display:inline-block;width:auto;margin:6px 0 0;padding:2px 0;border:0;background:none;color:#16213d;font-size:13px;font-weight:500;text-decoration:underline;border-radius:0;box-shadow:none}
+
+/* ---- hero: bed open/close loop ---- */
+.hswap{position:absolute;inset:0}
+.hswap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hswap .hc2{animation:hbed 6s ease-in-out infinite}
+@keyframes hbed{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
+.hero2::after{background:linear-gradient(to top,rgba(35,42,90,.92) 0%,rgba(35,42,90,.35) 42%,rgba(35,42,90,0) 65%)}
+@media (prefers-reduced-motion:reduce){.hswap .hc2{animation:none;opacity:0}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><span class="brand"><img class="lgi" src="logo-icon.png" alt="" width="44" height="36">سيداوي أوغلو</span><select id="themeSel" class="themesel" aria-label="المظهر"><option value="light">الحالي</option><option value="dark">داكن</option><option value="white">أبيض</option></select><a class="wa" href="https://wa.me/963953847496" target="_blank" rel="noopener">واتساب</a></div></header>
-<div class="hero2"><video id="hv" muted loop playsinline autoplay preload="auto" poster="sofa-poster.jpg" src="sofa.mp4" aria-label="الأريكة تتحول إلى تخت"></video>
+<div class="hero2"><div class="hswap"><img class="hc1" src="bed-closed.jpg" alt="التخت مغلق"><img class="hc2" src="bed-open.jpg" alt="التخت مفتوح ويظهر صندوق التخزين"></div>
 <div class="hov"><span class="mk">تصنيع محلي</span><h1>نومة أهدأ، وتصميم يليق ببيتك</h1>
 <div class="hbtns"><a class="btn wa" href="#mattresses">تسوق الآن</a></div></div></div>
 </div></div>
