@@ -449,29 +449,6 @@ if(lbl&&lbl.tagName==="LABEL"){lbl.insertAdjacentElement("afterend",grid)}else{s
 })();
 </script>
 <script>
-/* mattress prices +2000 SYP on every size */
-(function(){
-var ADD=2000;
-function num(s){var m=(s||"").replace(/,/g,"").match(/\d+/);return m?parseInt(m[0],10):null}
-function fmt(n){return n.toLocaleString("en-US")}
-["مرتبة سيداوي VIP","مرتبة سوبر راصور","مرتبة عادية"].forEach(function(title){
-var h=[].slice.call(document.querySelectorAll("h3")).filter(function(x){return x.textContent.trim()===title})[0];
-if(!h)return;
-var card=h.closest(".card")||h.parentNode.parentNode;
-var pr=card.querySelector(".price");
-var cur=pr.querySelector("span:not(.tag)");
-var old=pr.querySelector("s");
-var size=[].slice.call(card.querySelectorAll("select")).filter(function(s){return [].every.call(s.options,function(o){return /\d+x\d+/.test(o.text)})})[0];
-function bump(){
-var a=num(cur.textContent); if(a!==null)cur.textContent=fmt(a+ADD);
-if(old&&old.textContent.trim()){var b=num(old.textContent); if(b!==null)old.textContent=fmt(b+ADD)+" ل.س"}
-}
-bump();
-if(size)size.addEventListener("change",function(){bump()});
-});
-})();
-</script>
-<script>
 (function(){
 var m=document.getElementById("nsMain");if(!m)return;
 var bs=[].slice.call(document.querySelectorAll(".gal2 button"));
