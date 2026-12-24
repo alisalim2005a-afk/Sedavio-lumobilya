@@ -198,6 +198,15 @@ footer a{color:#fff}
 @keyframes hbed{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
 .hero2::after{background:linear-gradient(to top,rgba(35,42,90,.92) 0%,rgba(35,42,90,.35) 42%,rgba(35,42,90,0) 65%)}
 @media (prefers-reduced-motion:reduce){.hswap .hc2{animation:none;opacity:0}}
+
+/* ---- colour swatches with animation ---- */
+.sw{display:flex;gap:10px;margin:6px 0 10px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d6d9e4;cursor:pointer;padding:0;transition:transform .25s ease,box-shadow .25s ease}
+.dot:hover{transform:scale(1.08)}
+.dot.on{box-shadow:0 0 0 2px #3d4786;transform:scale(1.12)}
+.dot.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.22)}100%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.dot,.dot.pop{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -229,11 +238,11 @@ footer a{color:#fff}
 <div class="price"><span id="pr4">60</span> <small>ل.س</small> <s id="old4">75 ل.س</s> <span class="badge">خصم 20%</span></div>
 <a class="wa order4" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
 </div></article>
-<article class="card"><img src="mattress-regular.jpg" alt="مرتبة عادية بثلاثة ألوان للأطراف"><div class="body">
+<article class="card"><img src="regular-new.jpg" alt="مرتبة عادية بثلاثة ألوان للأطراف"><div class="body">
 <h3>مرتبة عادية</h3>
 <ul class="spec"><li>بدون ضمان</li></ul>
 <label for="sz2">اختر القياس</label>
-<select id="sz2"><option value="90x190" data-price="35">90x190 (مفرد)</option><option value="150x190" data-price="60">150x190 (مجوز)</option><option value="150x200" data-price="60">150x200 (مجوز)</option><option value="160x190" data-price="60">160x190 (مجوز)</option><option value="160x200" data-price="60">160x200 (مجوز)</option></select>
+<select id="sz2"><option value="90x190" data-price="35">90x190 (مفرد)</option><option value="150x190" data-price="60">150x190 (مجوز)</option><option value="150x200" data-price="60">150x200 (مجوز)</option><option value="160x190" data-price="60">160x190 (مجوز)</option><option value="160x200" data-price="60">160x200 (مجوز)</option></select><label>اختر اللون</label><select><option>أسود</option><option>ذهبي</option><option>أبيض</option></select>
 <div class="price"><span id="pr2">35</span> <small>ل.س</small></div>
 <a class="wa order3" target="_blank" rel="noopener" href="#">اطلب عبر واتساب</a>
 </div></article>
@@ -378,6 +387,28 @@ var wa=b.querySelector("a.wa");
 (wa?wa.parentNode:b).insertBefore(add,wa?wa.nextSibling:null);
 });
 badge();
+})();
+</script>
+<script>
+(function(){
+var map={"بني":"#7a5230","أسود":"#111111","كريم":"#efe3c8","ذهبي":"#c9a24a","أبيض":"#ffffff","أزرق":"#2f6fb3","وردي":"#e8a0b4"};
+document.querySelectorAll("select").forEach(function(s){
+var ops=[].slice.call(s.options).map(function(o){return o.text});
+if(!ops.some(function(o){return map[o]}))return;
+var row=document.createElement("div");row.className="sw";
+ops.forEach(function(name,i){
+var b=document.createElement("button");b.type="button";b.className="dot";b.title=name;b.setAttribute("aria-label",name);
+b.style.background=map[name]||"#ccc";
+if(i===s.selectedIndex)b.classList.add("on");
+b.addEventListener("click",function(){
+s.selectedIndex=i;s.dispatchEvent(new Event("change"));
+row.querySelectorAll(".dot").forEach(function(d){d.classList.remove("on")});
+b.classList.add("on");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")});
+row.appendChild(b)});
+s.style.display="none";
+var lbl=s.previousElementSibling;
+if(lbl&&lbl.tagName==="LABEL"){lbl.insertAdjacentElement("afterend",row)}else{s.parentNode.insertBefore(row,s)}
+});
 })();
 </script>
 </body>
