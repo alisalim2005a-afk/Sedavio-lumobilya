@@ -224,6 +224,12 @@ footer a{color:#fff}
 .sq button.pop{animation:sqpop .35s ease}
 @keyframes sqpop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.offer,.sq button,.sq button.pop{animation:none;transition:none}}
+
+.gal2{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto}
+.gal2 button{flex:0 0 auto;width:58px;height:58px;padding:0;border:2px solid #e3ded2;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;transition:border-color .25s ease,transform .25s ease}
+.gal2 button img{width:100%;height:100%;object-fit:cover;display:block}
+.gal2 button.on{border-color:#3d4786;transform:scale(1.05)}
+#nsMain{transition:opacity .3s ease}
 </style>
 </head>
 <body>
@@ -280,7 +286,8 @@ footer a{color:#fff}
 <ul class="spec"><li>قماش تركي</li><li>سفنج سوبر أول</li><li>تتحول إلى تخت مريح</li><li>صندوق تخزين واسع</li></ul>
 <div class="price"><span data-usd="150"></span> <small>ل.س للكنبة الواحدة</small></div>
 <a class="wa msg" target="_blank" rel="noopener" data-msg="مرحباً، بدي أطلب: أريكة متعددة الاستخدامات – السعر {p}" data-u="150" href="#">اطلب عبر واتساب</a>
-</div></article></div></section>
+</div></article></div><div class="grid one"><article class="card"><div class="media"><img id="nsMain" src="%s" alt="كنبة جديدة - منظر أمامي"></div><div class="gal2"><button type="button" class="on" data-src="sofa-v1.jpg" aria-label="منظر أمامي"><img src="sofa-v1.jpg" alt=""></button><button type="button" class="" data-src="sofa-v2.jpg" aria-label="منظور 3/4"><img src="sofa-v2.jpg" alt=""></button><button type="button" class="" data-src="sofa-v3.jpg" aria-label="منظر جانبي"><img src="sofa-v3.jpg" alt=""></button><button type="button" class="" data-src="sofa-v4.jpg" aria-label="وضعية السرير"><img src="sofa-v4.jpg" alt=""></button><button type="button" class="" data-src="sofa-v5.jpg" aria-label="تخزين تحت المقعد"><img src="sofa-v5.jpg" alt=""></button><button type="button" class="" data-src="sofa-v6.jpg" aria-label="تفاصيل القماش والأرجل"><img src="sofa-v6.jpg" alt=""></button></div><div class="body"><h3>كنبة جديدة متعددة الاستخدامات</h3><ul class="spec"><li>قماش تركي ناعم</li><li>سفنج سوبر أول</li><li>تتحول إلى تخت</li><li>تخزين واسع تحت المقعد</li></ul><div class="price"><span>23,500</span> <small>ل.س</small> <s>35,000 ل.س</s> <span class="tag">خصم 33%</span></div></div></article></div>
+</section>
 <section id="kids"><h2>غرف أطفال</h2>
 <div class="grid one"><article class="card"><img src="kids-room.jpg" alt="غرفة أطفال سيداوي أوغلو بأربعة ألوان"><div class="body">
 <h3>غرفة أطفال كاملة</h3>
@@ -458,6 +465,15 @@ if(old&&old.textContent.trim()){var b=num(old.textContent); if(b!==null)old.text
 bump();
 if(size)size.addEventListener("change",function(){bump()});
 });
+})();
+</script>
+<script>
+(function(){
+var m=document.getElementById("nsMain");if(!m)return;
+var bs=[].slice.call(document.querySelectorAll(".gal2 button"));
+bs.forEach(function(b){b.addEventListener("click",function(){
+m.style.opacity=0;setTimeout(function(){m.src=b.dataset.src;m.style.opacity=1},150);
+bs.forEach(function(x){x.classList.remove("on")});b.classList.add("on")})});
 })();
 </script>
 </body>
