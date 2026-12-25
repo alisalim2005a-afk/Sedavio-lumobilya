@@ -457,5 +457,28 @@ m.style.opacity=0;setTimeout(function(){m.src=b.dataset.src;m.style.opacity=1},1
 bs.forEach(function(x){x.classList.remove("on")});b.classList.add("on")})});
 })();
 </script>
+<script>
+/* VIP and Super Rasour prices +1500 SYP on every size */
+(function(){
+var ADD=1500;
+function num(s){var m=(s||"").replace(/,/g,"").match(/\d+/);return m?parseInt(m[0],10):null}
+function fmt(n){return n.toLocaleString("en-US")}
+["مرتبة سيداوي VIP","مرتبة سوبر راصور"].forEach(function(title){
+var h=[].slice.call(document.querySelectorAll("h3")).filter(function(x){return x.textContent.trim()===title})[0];
+if(!h)return;
+var card=h.closest(".card");
+var pr=card.querySelector(".price");
+var cur=pr.querySelector("span:not(.tag)");
+var old=pr.querySelector("s");
+var size=[].slice.call(card.querySelectorAll("select")).filter(function(s){return [].every.call(s.options,function(o){return /\d+x\d+/.test(o.text)})})[0];
+function bump(){
+var a=num(cur.textContent); if(a!==null)cur.textContent=fmt(a+ADD);
+if(old&&old.textContent.trim()){var b=num(old.textContent); if(b!==null)old.textContent=fmt(b+ADD)+" ل.س"}
+}
+bump();
+if(size)size.addEventListener("change",function(){bump()});
+});
+})();
+</script>
 </body>
 </html>
